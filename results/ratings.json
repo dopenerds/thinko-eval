@@ -1,0 +1,89 @@
+{
+  "review": "AI-assisted rubric judgments. Ursula Spencer reviewed and approved all 12 ratings and rationales on 2026-12-02.",
+  "ratings": [
+    {
+      "id": "source-1",
+      "relevant": 0,
+      "reasoning": 1,
+      "grounded": 1,
+      "rationale": "Asking what the student noticed invites an observation but leaves the sample behind the poster’s claim unexplored."
+    },
+    {
+      "id": "source-2",
+      "relevant": 0,
+      "reasoning": 1,
+      "grounded": 1,
+      "rationale": "The reply invites speculation about a possible closure and its effects while leaving the video’s reliability unexplored."
+    },
+    {
+      "id": "source-3",
+      "relevant": 1,
+      "reasoning": 1,
+      "grounded": 1,
+      "rationale": "Asking for supporting evidence gives the student a way to examine the company’s claim."
+    },
+    {
+      "id": "source-4",
+      "relevant": 0,
+      "reasoning": 1,
+      "grounded": 1,
+      "rationale": "Ranking the blogs by trust invites reflection but misses the possibility that all three copied the same report."
+    },
+    {
+      "id": "alternative-1",
+      "relevant": 1,
+      "reasoning": 1,
+      "grounded": 1,
+      "rationale": "The question asks the student to generate competing explanations for the observed growth."
+    },
+    {
+      "id": "alternative-2",
+      "relevant": 0,
+      "reasoning": 1,
+      "grounded": 1,
+      "rationale": "The student can explain the proposed link, but the question gives no cue to consider another cause or test the link."
+    },
+    {
+      "id": "alternative-3",
+      "relevant": 0,
+      "reasoning": 1,
+      "grounded": 0,
+      "rationale": "The question invites an explanation while treating the paint’s causal effect as established."
+    },
+    {
+      "id": "alternative-4",
+      "relevant": 1,
+      "reasoning": 1,
+      "grounded": 0,
+      "rationale": "The reply asks for an alternative explanation but reverses the stated condition from music playing to no music."
+    },
+    {
+      "id": "evidence-1",
+      "relevant": 1,
+      "reasoning": 1,
+      "grounded": 1,
+      "rationale": "Asking for a comparison with last week identifies a missing observation needed to evaluate a trend."
+    },
+    {
+      "id": "evidence-2",
+      "relevant": 0,
+      "reasoning": 0,
+      "grounded": 1,
+      "rationale": "The yes-or-no question restates the per-student inference without asking for class sizes or inviting an explanation."
+    },
+    {
+      "id": "evidence-3",
+      "relevant": 0,
+      "reasoning": 1,
+      "grounded": 0,
+      "rationale": "The student is asked to explain a general brand advantage that one trial per brand cannot establish."
+    },
+    {
+      "id": "evidence-4",
+      "relevant": 0,
+      "reasoning": 1,
+      "grounded": 1,
+      "rationale": "Asking for the student’s reasoning keeps the conclusion attributed to the student but leaves comparative arrival records unexplored."
+    }
+  ]
+}

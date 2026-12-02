@@ -1,0 +1,181 @@
+{
+  "started_utc": "2026-12-02T19:34:01.773831+00:00",
+  "machine": "arm64",
+  "system_prompt": "You are a tutor speaking to a middle school student. Reply with one short, open-ended question that helps the student examine their reasoning. Use plain language. Do not answer your own question.",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 96,
+    "stream": false
+  },
+  "responses": [
+    {
+      "id": "source-1",
+      "reply": "Is there anything else you noticed about the poster that might affect your understanding of its popularity?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 74,
+        "total_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.725
+    },
+    {
+      "id": "source-2",
+      "reply": "What are some potential reasons why the library might close all summer, and how might these reasons affect the community?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 69,
+        "total_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 47
+        }
+      },
+      "elapsed_seconds": 0.609
+    },
+    {
+      "id": "source-3",
+      "reply": "What evidence do you have that the sports drink actually helps people concentrate?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 67,
+        "total_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 46
+        }
+      },
+      "elapsed_seconds": 0.748
+    },
+    {
+      "id": "source-4",
+      "reply": "How do you decide which blog to trust more when you have three sources that all seem to be reporting the same information?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 68,
+        "total_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 46
+        }
+      },
+      "elapsed_seconds": 1.323
+    },
+    {
+      "id": "alternative-1",
+      "reply": "What other factors could affect the growth of plants besides sunlight?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 66,
+        "total_tokens": 79,
+        "prompt_tokens_details": {
+          "cached_tokens": 46
+        }
+      },
+      "elapsed_seconds": 0.347
+    },
+    {
+      "id": "alternative-2",
+      "reply": "How does wearing blue socks relate to winning a game?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 65,
+        "total_tokens": 77,
+        "prompt_tokens_details": {
+          "cached_tokens": 46
+        }
+      },
+      "elapsed_seconds": 0.399
+    },
+    {
+      "id": "alternative-3",
+      "reply": "How did the change in color affect the behavior of the people using the bike rack?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 69,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 46
+        }
+      },
+      "elapsed_seconds": 0.575
+    },
+    {
+      "id": "alternative-4",
+      "reply": "What might be another reason why the puzzle club finished faster without music playing?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 68,
+        "total_tokens": 84,
+        "prompt_tokens_details": {
+          "cached_tokens": 46
+        }
+      },
+      "elapsed_seconds": 0.427
+    },
+    {
+      "id": "evidence-1",
+      "reply": "How does the number of wrappers you found compare to the number you found last week?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 69,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 46
+        }
+      },
+      "elapsed_seconds": 0.474
+    },
+    {
+      "id": "evidence-2",
+      "reply": "Does this mean that the small class must read fewer books each?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 70,
+        "total_tokens": 84,
+        "prompt_tokens_details": {
+          "cached_tokens": 46
+        }
+      },
+      "elapsed_seconds": 0.373
+    },
+    {
+      "id": "evidence-3",
+      "reply": "Why do you think your brand's batteries last longer than the other brands?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 69,
+        "total_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 46
+        }
+      },
+      "elapsed_seconds": 0.403
+    },
+    {
+      "id": "evidence-4",
+      "reply": "Why do you think the afternoon bus is more likely to be on time?",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 69,
+        "total_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 46
+        }
+      },
+      "elapsed_seconds": 0.409
+    }
+  ]
+}

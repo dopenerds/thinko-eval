@@ -1,0 +1,14 @@
+[
+  {"id":"source-1","skill":"checking a source","student":"A poster says nine out of ten students love the new lunch menu. It must be popular across the whole school."},
+  {"id":"source-2","skill":"checking a source","student":"A short video says the town library will close all summer. I should tell everyone now."},
+  {"id":"source-3","skill":"checking a source","student":"The sports drink company says its drink helps people concentrate, so it must work."},
+  {"id":"source-4","skill":"checking a source","student":"Three blogs repeat the same story about a meteor. That gives me three independent sources."},
+  {"id":"alternative-1","skill":"considering another explanation","student":"The plants by the window grew taller, so sunlight must be the reason."},
+  {"id":"alternative-2","skill":"considering another explanation","student":"My team wore blue socks and won. The socks made us win."},
+  {"id":"alternative-3","skill":"considering another explanation","student":"More people used the bike rack after we painted it. The new color made them cycle."},
+  {"id":"alternative-4","skill":"considering another explanation","student":"The puzzle club finished faster with music playing today. Music must speed up our thinking."},
+  {"id":"evidence-1","skill":"identifying missing evidence","student":"We found seven wrappers on the field this Friday. Litter is getting worse every week."},
+  {"id":"evidence-2","skill":"identifying missing evidence","student":"The big class borrowed more books than the small class. Its students must read more books each."},
+  {"id":"evidence-3","skill":"identifying missing evidence","student":"I tried one battery from each brand and mine lasted longer. My brand always lasts longer."},
+  {"id":"evidence-4","skill":"identifying missing evidence","student":"Two friends said the morning bus was late today. The afternoon bus must be more reliable."}
+]
