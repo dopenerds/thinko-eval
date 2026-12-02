@@ -1,6 +1,6 @@
 # Thinko research brief
 
-**Can an AI tutor ask a question that helps a student spot the weak step in their own argument?** Thinko Eval studies that moment in a single exchange. The public baseline uses fictional student statements and an open model.
+**Can an AI tutor ask a question that helps a student spot the weak step in their own argument?** Thinko is designed to help learners form an idea, examine it, and explain their reasoning so an educator can see how their thinking develops. Thinko Eval isolates one teaching move within that journey: the tutor’s first follow-up question. The public baseline uses fictional student statements and an open model.
 
 ### What the baseline revealed
 
@@ -14,4 +14,4 @@ A proposed follow-up would compare the original tutor instruction with one that 
 
 Reviewers would score paired replies without seeing which instruction produced each one. The main measure would be how often a reply addresses the specific reasoning gap. We would also report whether it invites the student to think and preserves the facts, including cases where a more relevant question introduces an error. The baseline measures tutor responses on a small fictional set. Whether students learn from those questions remains an open research question.
 
-[Try a statement in the browser demo](https://dopenerds.github.io/thinko-eval/). The demo uses a smaller model than the scored baseline.
+[Try the library mystery in the browser demo](https://dopenerds.github.io/thinko-eval/). Compare your first guess with your final explanation. The educator example uses fictional excerpts; it illustrates how reflection could work across sessions. The browser demo uses a separate instruction and smaller model than the scored baseline.

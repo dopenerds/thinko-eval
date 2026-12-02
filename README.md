@@ -8,7 +8,7 @@ Can a tutor help a student question a conclusion in one turn? This small, runnab
 
 This reply earned **3/3**. It addresses the causal leap, leaves the thinking to the student, and preserves the observation. Another reply asked why a puzzle club finished faster *without* music when the student had said music *was playing*. That reply earned **2/3**. [Inspect every model reply](results/baseline.json) and [read each scoring rationale](results/ratings.json).
 
-**[Try the live browser demo](https://dopenerds.github.io/thinko-eval/)** with your own fictional statement. The demo uses the same public tutor instruction with a smaller 0.5B model for browser use. The scored baseline below uses the 1.5B model.
+**[Try the live browser demo](https://dopenerds.github.io/thinko-eval/)** to work through the library mystery and see your first guess beside your final reasoning. This representative journey uses a new demo instruction and a smaller 0.5B model for browser use. The scored baseline below uses the 1.5B model.
 
 [Read the short research brief](RESEARCH-BRIEF.md) for the baseline finding and the proposed follow-up experiment.
 
