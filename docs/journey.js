@@ -1,6 +1,12 @@
 const runtimeURL = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@2.3.7/esm/';
 const modelURL = 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf';
-const instruction = "Guide a middle-school learner investigating the library mystery. Ask one short open question about the learner's own idea and what they could observe or compare. If they are unsure, ask what they would look at first. Treat possible causes as guesses. Leave the decision to the learner.";
+const instruction = "You are interviewing a student. Ask ONE brief question that refers to something specific in the student's own words. Help them investigate their idea. Output only the question. Never explain or supply an answer.";
+const examples = [
+  {role: 'user', content: "Student: I would compare attendance at two games."},
+  {role: 'assistant', content: "What difference between the two games would support your idea?"},
+  {role: 'user', content: "Student: I am unsure whether the garden got more visitors."},
+  {role: 'assistant', content: "What could you look at to find out who visited the garden?"}
+];
 const element = id => document.getElementById(id);
 const form = element('opening');
 const student = element('student');
@@ -36,10 +42,13 @@ form.addEventListener('submit', async event => {
     }
     reply.textContent = 'Thinking…';
     const output = await model.createChatCompletion([
-      {role: 'system', content: instruction}, {role: 'user', content: element('scene').textContent + '\nStudent: ' + statement}
+      {role: 'system', content: instruction}, ...examples, {role: 'user', content: element('scene').textContent + '\nStudent: ' + statement}
     ], {nPredict: 96, sampling: {temp: 0, seed: 42}});
     if (!output.trim()) throw Error('Empty response');
-    element('reply').textContent = output.trim();
+    const question = output.trim().match(/^(?:Question:\s*)?([^.!?\n]{8,240}\?)/i);
+    const followUp = question ? question[1] : 'What could you check at the library to help you decide?';
+    element('reply').textContent = followUp;
+    element('questionSource').textContent = question ? '' : 'Guided prompt';
     reply.textContent = '';
     button.hidden = true;
     element('reflection').hidden = false;
@@ -73,7 +82,7 @@ element('revision').addEventListener('submit', event => {
 element('restart').addEventListener('click', () => {
   form.reset();
   element('revision').reset();
-  for (const id of ['beforeText','questionText','afterText','reply','status']) element(id).textContent = '';
+  for (const id of ['beforeText','questionText','afterText','reply','status','questionSource']) element(id).textContent = '';
   student.readOnly = false;
   button.hidden = false;
   form.hidden = false;
