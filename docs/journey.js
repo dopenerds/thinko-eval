@@ -1,6 +1,6 @@
 const runtimeURL = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@2.3.7/esm/';
 const modelURL = 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf';
-const instruction = "You are interviewing a student. Ask ONE brief question that refers to something specific in the student's own words. Help them investigate their idea. Output only the question. Never explain or supply an answer.";
+const instruction = "You are interviewing a student. Ask ONE brief question that refers to something specific in the student's own words. If they suggest measuring two groups or time periods, name both and ask what result would support their idea. Help them investigate their idea. Output only the question. Never explain or supply an answer.";
 const examples = [
   {role: 'user', content: "Student: I would compare attendance at two games."},
   {role: 'assistant', content: "What difference between the two games would support your idea?"},
@@ -28,6 +28,21 @@ async function loadTutor() {
   return tutor;
 }
 
+// Echo the learner's actual comparison so a small model cannot drop either group.
+function comparisonFollowUp(statement) {
+  const sentences = statement.split(/(?<!\bvs\.)(?<=[.!?])\s+|\n+/i);
+  for (const sentence of sentences) {
+    const proposal = /\b(?:compare|comparing|versus|vs\b|compared (?:with|to))\b/i.test(sentence)
+      || /\b(?:check|count|measure|look at|track)\b.*\bbefore\b.*\bafter\b/i.test(sentence);
+    const pair = /\b(?:and|with|to|against|versus|vs)\b/i.test(sentence);
+    const declined = /\b(?:cannot|can't|can’t|won't|won’t|wouldn't|wouldn’t|not|never)\s+(?:want to |going to |be able to )?compar/i.test(sentence);
+    if (proposal && pair && !declined) {
+      return 'You wrote, “' + sentence.trim() + '” What result from that comparison would support your guess?';
+    }
+  }
+  return '';
+}
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const statement = student.value.trim();
@@ -36,19 +51,25 @@ form.addEventListener('submit', async event => {
   student.readOnly = true;
   button.disabled = true;
   try {
-    if (!model) {
-      reply.textContent = 'Loading the model on your device…';
-      model = await loadTutor();
+    let followUp = comparisonFollowUp(statement);
+    let guided = Boolean(followUp);
+    if (!followUp) {
+      if (!model) {
+        reply.textContent = 'Loading the model on your device…';
+        model = await loadTutor();
+      }
+      reply.textContent = 'Thinking…';
+      const output = await model.createChatCompletion([
+        {role: 'system', content: instruction}, ...examples, {role: 'user', content: element('scene').textContent + '\nStudent: ' + statement}
+      ], {nPredict: 96, sampling: {temp: 0, seed: 42}});
+      if (!output.trim()) throw Error('Empty response');
+      const question = output.trim().match(/^(?:Question:\s*)?([^.!?\n]{8,240}\?)/i);
+      followUp = question ? question[1] : 'What could you check at the library to help you decide?';
+
+      guided = !question;
     }
-    reply.textContent = 'Thinking…';
-    const output = await model.createChatCompletion([
-      {role: 'system', content: instruction}, ...examples, {role: 'user', content: element('scene').textContent + '\nStudent: ' + statement}
-    ], {nPredict: 96, sampling: {temp: 0, seed: 42}});
-    if (!output.trim()) throw Error('Empty response');
-    const question = output.trim().match(/^(?:Question:\s*)?([^.!?\n]{8,240}\?)/i);
-    const followUp = question ? question[1] : 'What could you check at the library to help you decide?';
     element('reply').textContent = followUp;
-    element('questionSource').textContent = question ? '' : 'Guided prompt';
+    element('questionSource').textContent = guided ? 'Guided prompt' : '';
     reply.textContent = '';
     button.hidden = true;
     element('reflection').hidden = false;
